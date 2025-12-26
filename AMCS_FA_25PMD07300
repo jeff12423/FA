@@ -1,0 +1,95 @@
+import tkinter as tk
+from tkinter import ttk
+
+# Create main window
+root = tk.Tk()
+root.title("Condominium Maintenance Management System")
+root.geometry("800x500")
+
+# -------------------------
+# Main Dashboard Title
+# -------------------------
+title_label = tk.Label(
+    root,
+    text="Maintenance Incident Dashboard",
+    font=("Arial", 16, "bold")
+)
+title_label.pack(pady=10)
+
+# -------------------------
+# Incident List Section
+# -------------------------
+incident_frame = tk.Frame(root)
+incident_frame.pack(fill="both", expand=True, padx=10)
+
+incident_label = tk.Label(
+    incident_frame,
+    text="Reported Incidents",
+    font=("Arial", 12, "bold")
+)
+incident_label.pack(anchor="w")
+
+incident_listbox = tk.Listbox(incident_frame, height=10)
+incident_listbox.pack(fill="both", expand=True)
+
+# Sample placeholder data
+incident_listbox.insert(1, "INC001 - Leaky Pipe - Pending")
+incident_listbox.insert(2, "INC002 - Elevator Out of Service - In Progress")
+incident_listbox.insert(3, "INC003 - Gym Equipment Repair - Awaiting Vendor")
+
+# -------------------------
+# Button Panel
+# -------------------------
+button_frame = tk.Frame(root)
+button_frame.pack(pady=10)
+
+tk.Button(button_frame, text="Add Incident", width=15).grid(row=0, column=0, padx=5)
+tk.Button(button_frame, text="Search Incident", width=15).grid(row=0, column=1, padx=5)
+tk.Button(button_frame, text="Update Status", width=15).grid(row=0, column=2, padx=5)
+tk.Button(button_frame, text="Assign Vendor", width=15).grid(row=0, column=3, padx=5)
+
+# -------------------------
+# Incident Detail Input Section
+# -------------------------
+detail_frame = tk.Frame(root)
+detail_frame.pack(fill="x", padx=10, pady=10)
+
+tk.Label(detail_frame, text="Incident Description:").grid(row=0, column=0, sticky="w")
+incident_entry = tk.Entry(detail_frame, width=50)
+incident_entry.grid(row=0, column=1, padx=5)
+
+tk.Label(detail_frame, text="Status:").grid(row=1, column=0, sticky="w")
+
+status_dropdown = ttk.Combobox(
+    detail_frame,
+    values=["Pending", "Awaiting Vendor Quote", "In Progress", "Resolved"],
+    state="readonly"
+)
+status_dropdown.grid(row=1, column=1, padx=5, sticky="w")
+status_dropdown.set("Pending")
+
+# -------------------------
+# Notification Panel
+# -------------------------
+notification_frame = tk.Frame(root, bd=2, relief="groove")
+notification_frame.pack(fill="x", padx=10, pady=10)
+
+notification_label = tk.Label(
+    notification_frame,
+    text="Daily Summary Notification Panel",
+    font=("Arial", 12, "bold")
+)
+notification_label.pack(anchor="w")
+
+notification_text = tk.Label(
+    notification_frame,
+    text="No summary report generated today.",
+    fg="blue"
+)
+notification_text.pack(anchor="w")
+
+# -------------------------
+# Run Application
+# -------------------------
+root.mainloop()
+
